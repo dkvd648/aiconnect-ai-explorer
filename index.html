@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  AI Engineering Project Explorer. A static page: one script from jsDelivr defines <aiconnect-chat>, and the chat
+  reads this page's projects through three tools set on the element's tools property. The visitor's own AI account
+  answers, through AI Wallet or a sign in from the chat.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Engineering Project Explorer · Dhanush Dabbiru</title>
+    <meta name="description" content="Explore Dhanush Dabbiru's AI engineering projects and ask an AI Connect chat about them. The chat answers on your own AI account." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111827'/><circle cx='32' cy='32' r='14' fill='%23f5c542'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Dhanush Dabbiru</span>
+      </a>
+      <nav aria-label="Links">
+        <a href="https://dkvd648.github.io/portfolio/">Portfolio</a>
+        <a href="https://github.com/dkvd648">GitHub</a>
+        <a href="https://www.linkedin.com/in/dkvd/">LinkedIn</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Built with <a href="https://github.com/tensorpass/aiconnect">AI Connect</a> by TensorPass</p>
+        <h1>AI Engineering Project Explorer</h1>
+        <p class="lead">
+          Browse the projects below, or ask the chat. It looks up each answer with this page's own tools,
+          <code>list_projects</code>, <code>get_project_details</code> and <code>search_by_tech_stack</code>,
+          and answers on your own AI account.
+        </p>
+      </section>
+
+      <section class="explorer" aria-labelledby="projects-heading">
+        <div class="projects">
+          <div class="projects-head">
+            <h2 id="projects-heading">Projects</h2>
+            <label class="filter">
+              <span class="sr-only">Filter projects by technology</span>
+              <input id="filter" type="search" placeholder="Filter by technology, e.g. WebSockets" autocomplete="off" />
+            </label>
+          </div>
+          <div class="chips" id="chips" aria-label="Quick filters"></div>
+          <p class="empty" id="empty" hidden>No project matches that filter.</p>
+          <div class="cards" id="cards"></div>
+        </div>
+
+        <aside class="chat" aria-label="Project chat">
+          <p class="frame-notice" id="frame-notice" hidden>
+            AI Wallet works on top level pages. Open this preview in its own tab to answer with the wallet, or sign in
+            from the chat.
+          </p>
+          <aiconnect-chat
+            id="project-chat"
+            variant="inline"
+            heading="Ask about Dhanush's projects"
+            intro="Ask which projects use a technology, or for the details of one project."
+            placeholder="Ask about a project or a technology"
+            credit
+            system="You are the guide to Dhanush Dabbiru's AI engineering projects on this page. Use the tools before you answer: list_projects for an overview, get_project_details for one project, and search_by_tech_stack when the visitor asks about a technology, model or topic. Answer only from what the tools return, and say so when they do not cover a question. Keep answers short, and include the project's link when you describe one. Answer in the visitor's language."
+            suggestions='["Which projects use WebSockets?", "How does Canary handle phone calls?", "What is Ribbon Images?", "List all the projects"]'
+            tool-labels='{"list_projects": "Listing the projects", "get_project_details": "Reading the project details", "search_by_tech_stack": "Searching by tech stack"}'
+          ></aiconnect-chat>
+          <p class="chat-note">
+            Answers run on your own ChatGPT, Claude, Gemini or OpenRouter account through
+            <a href="https://github.com/tensorpass/aiconnect">AI Connect</a>. The tools run in your browser and only read this page's project data.
+          </p>
+        </aside>
+      </section>
+
+      <section class="how" aria-labelledby="how-heading">
+        <h2 id="how-heading">How it works</h2>
+        <ol>
+          <li><strong>Connect.</strong> The chat uses the AI account you already have, through the AI Wallet extension or a sign in.</li>
+          <li><strong>Ask.</strong> Your question goes to your account together with the three tool definitions from this page.</li>
+          <li><strong>Tools run in the page.</strong> The model calls <code>list_projects</code>, <code>get_project_details</code> or <code>search_by_tech_stack</code>, and the page answers from its project data.</li>
+          <li><strong>Answer.</strong> The model writes the answer from the tool results, and the chat shows each tool call.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <span>Dhanush Dabbiru · Senior Generative AI Engineer</span>
+      <a href="https://github.com/dkvd648/aiconnect-ai-explorer">Source on GitHub</a>
+    </footer>
+  </body>
+</html>
